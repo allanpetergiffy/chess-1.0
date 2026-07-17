@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Chess</title>
+    <!-- Tailwind for aesthetic styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Dependencies -->
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 flex flex-col items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-lg">
+        <h1 class="text-center text-xl font-light tracking-widest mb-8 uppercase">Zen Chess</h1>
+        
+        <!-- Board Container -->
+        <div id="board" class="w-full shadow-2xl rounded-lg overflow-hidden border border-slate-800"></div>
+        
+        <div class="mt-6 flex justify-center gap-4">
+            <button onclick="resetGame()" class="px-6 py-2 text-sm bg-slate-800 hover:bg-slate-700 rounded-full transition">Reset Game</button>
+        </div>
+    </div>
+
+    <script>
+        var board = null;
+        var game = new Chess();
+
+        function onDrop(source, target) {
+            var move = game.move({ from: source, to: target, promotion: 'q' });
+            if (move === null) return 'snapback';
+        }
+
+        var config = {
+            draggable: true,
+            position: 'start',
+            onDrop: onDrop,
+            pieceTheme: 'https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/img/chesspieces/wikipedia/{piece}.png'
+        };
+
+        board = Chessboard('board', config);
+
+        function resetGame() {
+            game.reset();
+            board.start();
+        }
+    </script>
+</body>
+</html>
